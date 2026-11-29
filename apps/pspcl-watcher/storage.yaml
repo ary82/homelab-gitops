@@ -1,0 +1,13 @@
+# seen.json: outages already alerted, so each run only posts new ones
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: state
+  namespace: pspcl-watcher
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: local-path-retain
+  resources:
+    requests:
+      storage: 64Mi
