@@ -40,19 +40,60 @@ notifier:
     filename: /data/notification.txt
 identity_providers:
   oidc:
-    # Uses Authelia's template filter (X_AUTHELIA_CONFIG_FILTERS=template), so this file is
-    # excluded from kustofmt in .pre-commit-config.yaml. No template braces in comments.
     jwks:
     - key_id: main
       algorithm: RS256
       use: sig
       key: {{ secret "/secrets/OIDC_JWKS_KEY" | mindent 8 "|" | msquote }}
+    authorization_policies:
+      beszel:
+        default_policy: deny
+        rules:
+        - policy: one_factor
+          subject: group:admins
+        - policy: one_factor
+          subject: group:beszel
+      linkding:
+        default_policy: deny
+        rules:
+        - policy: one_factor
+          subject: group:admins
+        - policy: one_factor
+          subject: group:linkding
+      memos:
+        default_policy: deny
+        rules:
+        - policy: one_factor
+          subject: group:admins
+        - policy: one_factor
+          subject: group:memos
+      filebrowser:
+        default_policy: deny
+        rules:
+        - policy: one_factor
+          subject: group:admins
+        - policy: one_factor
+          subject: group:filebrowser
+      ezbookkeeping:
+        default_policy: deny
+        rules:
+        - policy: one_factor
+          subject: group:admins
+        - policy: one_factor
+          subject: group:ezbookkeeping
+      immich:
+        default_policy: deny
+        rules:
+        - policy: one_factor
+          subject: group:admins
+        - policy: one_factor
+          subject: group:immich
     clients:
     - client_id: beszel
       client_name: Beszel
       client_secret: {{ secret "/secrets/BESZEL_CLIENT_SECRET_DIGEST" | msquote }}
       public: false
-      authorization_policy: one_factor
+      authorization_policy: beszel
       consent_mode: implicit
       require_pkce: true
       pkce_challenge_method: S256
@@ -62,6 +103,110 @@ identity_providers:
       - openid
       - email
       - profile
+      response_types:
+      - code
+      grant_types:
+      - authorization_code
+      access_token_signed_response_alg: none
+      userinfo_signed_response_alg: none
+      token_endpoint_auth_method: client_secret_basic
+    - client_id: linkding
+      client_name: linkding
+      client_secret: {{ secret "/secrets/LINKDING_CLIENT_SECRET_DIGEST" | msquote }}
+      public: false
+      authorization_policy: linkding
+      consent_mode: implicit
+      require_pkce: false
+      redirect_uris:
+      - https://linkding.homelab.ary82.dev/oidc/callback/
+      scopes:
+      - openid
+      - email
+      - profile
+      access_token_signed_response_alg: none
+      userinfo_signed_response_alg: none
+      token_endpoint_auth_method: client_secret_post
+    # Configured in the Memos UI (Settings > SSO); plaintext secret in Bramble.
+    - client_id: memos
+      client_name: Memos
+      client_secret: {{ secret "/secrets/MEMOS_CLIENT_SECRET_DIGEST" | msquote }}
+      public: false
+      authorization_policy: memos
+      consent_mode: implicit
+      require_pkce: false
+      redirect_uris:
+      - https://memos.homelab.ary82.dev/auth/callback
+      scopes:
+      - openid
+      - profile
+      - email
+      response_types:
+      - code
+      grant_types:
+      - authorization_code
+      access_token_signed_response_alg: none
+      userinfo_signed_response_alg: none
+      token_endpoint_auth_method: client_secret_post
+    - client_id: filebrowser
+      client_name: File Browser
+      client_secret: {{ secret "/secrets/FILEBROWSER_CLIENT_SECRET_DIGEST" | msquote }}
+      public: false
+      authorization_policy: filebrowser
+      consent_mode: implicit
+      require_pkce: false
+      redirect_uris:
+      - https://files.homelab.ary82.dev/api/auth/oidc/callback
+      scopes:
+      - openid
+      - profile
+      - groups
+      - email
+      response_types:
+      - code
+      grant_types:
+      - authorization_code
+      access_token_signed_response_alg: none
+      userinfo_signed_response_alg: none
+      token_endpoint_auth_method: client_secret_basic
+    - client_id: ezbookkeeping
+      client_name: ezBookkeeping
+      client_secret: {{ secret "/secrets/EZBOOKKEEPING_CLIENT_SECRET_DIGEST" | msquote }}
+      public: false
+      authorization_policy: ezbookkeeping
+      consent_mode: implicit
+      require_pkce: true
+      pkce_challenge_method: S256
+      redirect_uris:
+      - https://ezbook.homelab.ary82.dev/oauth2/callback
+      scopes:
+      - openid
+      - profile
+      - email
+      response_types:
+      - code
+      grant_types:
+      - authorization_code
+      access_token_signed_response_alg: none
+      userinfo_signed_response_alg: none
+      token_endpoint_auth_method: client_secret_basic
+    # Configured in the Immich UI (Administration > Settings > OAuth); plaintext secret in Bramble.
+    # app.immich:///oauth-callback is the mobile app's redirect.
+    - client_id: immich
+      client_name: Immich
+      client_secret: {{ secret "/secrets/IMMICH_CLIENT_SECRET_DIGEST" | msquote }}
+      public: false
+      authorization_policy: immich
+      consent_mode: implicit
+      require_pkce: true
+      pkce_challenge_method: S256
+      redirect_uris:
+      - https://immich.homelab.ary82.dev/auth/login
+      - https://immich.homelab.ary82.dev/user-settings
+      - app.immich:///oauth-callback
+      scopes:
+      - openid
+      - profile
+      - email
       response_types:
       - code
       grant_types:

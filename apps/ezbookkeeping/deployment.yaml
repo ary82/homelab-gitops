@@ -39,6 +39,31 @@ spec:
           value: "true"
         - name: EBK_LOG_MODE
           value: "console"
+        # OIDC via Authelia; password login stays enabled
+        - name: EBK_AUTH_ENABLE_OAUTH2_AUTH
+          value: "true"
+        - name: EBK_AUTH_OAUTH2_PROVIDER
+          value: "oidc"
+        - name: EBK_AUTH_OAUTH2_CLIENT_ID
+          value: "ezbookkeeping"
+        - name: EBK_AUTH_OAUTH2_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: ezbookkeeping-secret
+              key: EBK_AUTH_OAUTH2_CLIENT_SECRET
+        - name: EBK_AUTH_OAUTH2_USE_PKCE
+          value: "true"
+        - name: EBK_AUTH_OIDC_PROVIDER_BASE_URL
+          value: "https://auth.homelab.ary82.dev"
+        - name: EBK_AUTH_ENABLE_OIDC_DISPLAY_NAME
+          value: "true"
+        - name: EBK_AUTH_OIDC_CUSTOM_DISPLAY_NAME
+          value: "Authelia"
+        # no self-signup and no OIDC auto-create: accounts are created explicitly
+        - name: EBK_USER_ENABLE_REGISTER
+          value: "false"
+        - name: EBK_AUTH_OAUTH2_AUTO_REGISTER
+          value: "false"
         - name: TZ
           value: "Asia/Kolkata"
         ports:
