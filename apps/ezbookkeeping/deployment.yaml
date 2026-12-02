@@ -39,7 +39,8 @@ spec:
           value: "true"
         - name: EBK_LOG_MODE
           value: "console"
-        # OIDC via Authelia; password login stays enabled
+        - name: EBK_AUTH_ENABLE_INTERNAL_AUTH
+          value: "false"
         - name: EBK_AUTH_ENABLE_OAUTH2_AUTH
           value: "true"
         - name: EBK_AUTH_OAUTH2_PROVIDER
