@@ -84,7 +84,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
 spec:
   rules:
-  - host: files.sb.ary82.dev
+  - host: files.homelab.ary82.dev
     http:
       paths:
       - path: /
@@ -96,4 +96,4 @@ spec:
               number: 80
   tls:
   - hosts:
-    - files.sb.ary82.dev
+    - files.homelab.ary82.dev

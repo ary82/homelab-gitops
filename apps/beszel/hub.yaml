@@ -26,7 +26,7 @@ spec:
         image: docker.io/henrygd/beszel:0.21.2@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2
         env:
         - name: APP_URL
-          value: "https://beszel.sb.ary82.dev"
+          value: "https://beszel.homelab.ary82.dev"
         - name: TZ
           value: Asia/Kolkata
         ports:
@@ -89,7 +89,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
 spec:
   rules:
-  - host: beszel.sb.ary82.dev
+  - host: beszel.homelab.ary82.dev
     http:
       paths:
       - path: /
@@ -101,4 +101,4 @@ spec:
               number: 8090
   tls:
   - hosts:
-    - beszel.sb.ary82.dev
+    - beszel.homelab.ary82.dev

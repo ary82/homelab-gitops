@@ -23,7 +23,7 @@ spec:
         - name: MEMOS_PORT
           value: "5230"
         - name: MEMOS_INSTANCE_URL
-          value: "https://memos.sb.ary82.dev"
+          value: "https://memos.homelab.ary82.dev"
         - name: TZ
           value: Asia/Kolkata
         ports:
@@ -71,7 +71,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
 spec:
   rules:
-  - host: memos.sb.ary82.dev
+  - host: memos.homelab.ary82.dev
     http:
       paths:
       - path: /
@@ -83,4 +83,4 @@ spec:
               number: 5230
   tls:
   - hosts:
-    - memos.sb.ary82.dev
+    - memos.homelab.ary82.dev

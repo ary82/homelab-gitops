@@ -32,9 +32,9 @@ spec:
         - name: EBK_SERVER_PROTOCOL
           value: "http"
         - name: EBK_SERVER_DOMAIN
-          value: "ezbook.sb.ary82.dev"
+          value: "ezbook.homelab.ary82.dev"
         - name: EBK_SERVER_ROOT_URL
-          value: "https://ezbook.sb.ary82.dev/"
+          value: "https://ezbook.homelab.ary82.dev/"
         - name: EBK_SERVER_ENABLE_GZIP
           value: "true"
         - name: EBK_LOG_MODE
@@ -91,7 +91,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
 spec:
   rules:
-  - host: ezbook.sb.ary82.dev
+  - host: ezbook.homelab.ary82.dev
     http:
       paths:
       - path: /
@@ -103,4 +103,4 @@ spec:
               number: 8080
   tls:
   - hosts:
-    - ezbook.sb.ary82.dev
+    - ezbook.homelab.ary82.dev

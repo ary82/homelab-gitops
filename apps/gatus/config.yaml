@@ -25,7 +25,7 @@ data:
     endpoints:
     - name: immich
       group: apps
-      url: https://immich.sb.ary82.dev/api/server/ping
+      url: https://immich.homelab.ary82.dev/api/server/ping
       interval: 2m
       client:
         timeout: 10s
@@ -38,7 +38,7 @@ data:
 
     - name: files
       group: apps
-      url: https://files.sb.ary82.dev/health
+      url: https://files.homelab.ary82.dev/health
       interval: 2m
       client:
         timeout: 10s
@@ -50,7 +50,7 @@ data:
 
     - name: memos
       group: apps
-      url: https://memos.sb.ary82.dev/healthz
+      url: https://memos.homelab.ary82.dev/healthz
       interval: 2m
       client:
         timeout: 10s
@@ -62,7 +62,7 @@ data:
 
     - name: ezbookkeeping
       group: apps
-      url: https://ezbook.sb.ary82.dev/healthz.json
+      url: https://ezbook.homelab.ary82.dev/healthz.json
       interval: 2m
       client:
         timeout: 10s
@@ -74,7 +74,7 @@ data:
 
     - name: beszel
       group: apps
-      url: https://beszel.sb.ary82.dev/api/health
+      url: https://beszel.homelab.ary82.dev/api/health
       interval: 2m
       client:
         timeout: 10s
@@ -86,7 +86,7 @@ data:
 
     - name: linkding
       group: apps
-      url: https://linkding.sb.ary82.dev/health
+      url: https://linkding.homelab.ary82.dev/health
       interval: 2m
       client:
         timeout: 10s
@@ -98,7 +98,7 @@ data:
 
     - name: gatus
       group: apps
-      url: https://gatus.sb.ary82.dev/health
+      url: https://gatus.homelab.ary82.dev/health
       interval: 2m
       client:
         timeout: 10s
