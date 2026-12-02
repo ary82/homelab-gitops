@@ -12,3 +12,5 @@ repos:
     types:
     - yaml
     pass_filenames: true
+    # Authelia config is a Go template, not plain YAML; formatting it breaks the template
+    exclude: ^apps/authelia/configuration\.yml$

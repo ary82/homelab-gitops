@@ -40,19 +40,17 @@ notifier:
     filename: /data/notification.txt
 identity_providers:
   oidc:
+    # Uses Authelia's template filter (X_AUTHELIA_CONFIG_FILTERS=template), so this file is
+    # excluded from kustofmt in .pre-commit-config.yaml. No template braces in comments.
     jwks:
     - key_id: main
       algorithm: RS256
       use: sig
-      key:
-        ? secret "/secrets/OIDC_JWKS_KEY" | mindent 8 "|" | msquote:
-        :
+      key: {{ secret "/secrets/OIDC_JWKS_KEY" | mindent 8 "|" | msquote }}
     clients:
     - client_id: beszel
       client_name: Beszel
-      client_secret:
-        ? secret "/secrets/BESZEL_CLIENT_SECRET_DIGEST" | msquote:
-        :
+      client_secret: {{ secret "/secrets/BESZEL_CLIENT_SECRET_DIGEST" | msquote }}
       public: false
       authorization_policy: one_factor
       consent_mode: implicit
