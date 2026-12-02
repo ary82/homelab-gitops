@@ -1,0 +1,40 @@
+theme: dark
+server:
+  address: tcp://:9091/
+log:
+  level: info
+identity_validation:
+  reset_password: {}
+authentication_backend:
+  password_reset:
+    disable: true
+  password_change:
+    disable: true
+  file:
+    path: /users/users_database.yml
+    password:
+      algorithm: argon2
+      argon2:
+        variant: argon2id
+        iterations: 3
+        memory: 65536
+        parallelism: 4
+        key_length: 32
+        salt_length: 16
+access_control:
+  default_policy: deny
+  rules:
+  # forward-auth apps
+  - domain: '*.homelab.ary82.dev'
+    subject: 'group:admins'
+    policy: one_factor
+session:
+  cookies:
+  - domain: homelab.ary82.dev
+    authelia_url: https://auth.homelab.ary82.dev
+storage:
+  local:
+    path: /data/db.sqlite3
+notifier:
+  filesystem:
+    filename: /data/notification.txt
