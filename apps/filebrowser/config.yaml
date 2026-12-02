@@ -22,7 +22,7 @@ data:
     auth:
       methods:
         password:
-          enabled: true # keep password login
+          enabled: false
         oidc:
           enabled: true
           clientId: filebrowser # secret: FILEBROWSER_OIDC_CLIENT_SECRET env (filebrowser-oidc Secret)

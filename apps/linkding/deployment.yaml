@@ -24,8 +24,9 @@ spec:
           value: "https://linkding.homelab.ary82.dev"
         - name: TZ
           value: Asia/Kolkata
-        # OIDC via Authelia; password login stays enabled
         - name: LD_ENABLE_OIDC
+          value: "True"
+        - name: LD_DISABLE_LOGIN_FORM
           value: "True"
         - name: OIDC_RP_CLIENT_ID
           value: linkding
