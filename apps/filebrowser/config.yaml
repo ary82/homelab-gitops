@@ -11,6 +11,9 @@ data:
         - path: /documents
           config:
             defaultEnabled: true
+            # new users (auto-created on first SSO login) only see /users/<username>;
+            defaultUserScope: /users
+            createUserDir: true
     http:
       # Behind Traefik: build the OIDC redirect_uri from X-Forwarded-* (https), only from pod IPs
       trustProxyHeaders: true

@@ -29,6 +29,8 @@ spec:
           value: "https://beszel.homelab.ary82.dev"
         - name: TZ
           value: Asia/Kolkata
+        - name: USER_CREATION
+          value: "true"
         ports:
         - containerPort: 8090
         readinessProbe:
