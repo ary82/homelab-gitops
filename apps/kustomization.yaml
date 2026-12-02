@@ -9,5 +9,6 @@ resources:
 - gatus
 - beszel
 - linkding
+- lldap
 - authelia
 - pspcl-watcher
