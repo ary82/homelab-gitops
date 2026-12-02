@@ -16,19 +16,6 @@ spec:
         app: gatus
     spec:
       enableServiceLinks: false
-      # *.homelab.ary82.dev resolves to the Tailscale IP; send checks via the node's
-      # LAN IP instead so they hit Traefik (and its real certs) without relying on
-      # pod -> tailnet routing
-      hostAliases:
-      - ip: 192.168.1.101
-        hostnames:
-        - immich.homelab.ary82.dev
-        - files.homelab.ary82.dev
-        - memos.homelab.ary82.dev
-        - ezbook.homelab.ary82.dev
-        - gatus.homelab.ary82.dev
-        - beszel.homelab.ary82.dev
-        - linkding.homelab.ary82.dev
       securityContext:
         runAsUser: 65534
         runAsGroup: 65534

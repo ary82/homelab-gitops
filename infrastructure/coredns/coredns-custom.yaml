@@ -1,0 +1,15 @@
+# k3s's CoreDNS imports *.override keys from this ConfigMap into its main server
+# block. k3s doesn't manage this ConfigMap itself, so Flux can own it.
+#
+# Pods resolve *.homelab.ary82.dev to the Traefik Service instead of the Tailscale
+# IP. SNI stays the original host, so Traefik serves the real certs. `answer auto`
+# rewrites the reply name back so clients accept it. Anchored so ndots 
+# search-domain variants don't match.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+data:
+  homelab.override: |
+    rewrite stop name regex ^(.+)\.homelab\.ary82\.dev\.$ traefik.traefik.svc.cluster.local. answer auto
