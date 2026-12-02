@@ -37,6 +37,8 @@ spec:
           value: /secrets/STORAGE_ENCRYPTION_KEY
         - name: AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET_FILE
           value: /secrets/OIDC_HMAC_SECRET
+        - name: AUTHELIA_AUTHENTICATION_BACKEND_LDAP_PASSWORD_FILE
+          value: /secrets/LDAP_PASSWORD
         - name: X_AUTHELIA_CONFIG_FILTERS
           value: template
         ports:
@@ -66,9 +68,6 @@ spec:
         - name: config
           mountPath: /config
           readOnly: true
-        - name: users
-          mountPath: /users
-          readOnly: true
         - name: secrets
           mountPath: /secrets
           readOnly: true
@@ -78,9 +77,6 @@ spec:
       - name: config
         configMap:
           name: authelia-config
-      - name: users
-        secret:
-          secretName: authelia-users
       - name: secrets
         secret:
           secretName: authelia-secrets

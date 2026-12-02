@@ -6,21 +6,16 @@ log:
 identity_validation:
   reset_password: {}
 authentication_backend:
+  # users + groups live in LLDAP & passwords are changed there
   password_reset:
-    disable: true
+    disable: true # needs SMTP
   password_change:
-    disable: true
-  file:
-    path: /users/users_database.yml
-    password:
-      algorithm: argon2
-      argon2:
-        variant: argon2id
-        iterations: 3
-        memory: 65536
-        parallelism: 4
-        key_length: 32
-        salt_length: 16
+    disable: true # needs a one-time code via the notifier
+  ldap:
+    implementation: lldap
+    address: ldap://lldap.lldap.svc.cluster.local:3890
+    base_dn: dc=homelab,dc=ary82,dc=dev
+    user: uid=authelia,ou=people,dc=homelab,dc=ary82,dc=dev
 access_control:
   default_policy: deny
   rules:
@@ -126,7 +121,6 @@ identity_providers:
       access_token_signed_response_alg: none
       userinfo_signed_response_alg: none
       token_endpoint_auth_method: client_secret_post
-    # Configured in the Memos UI (Settings > SSO); plaintext secret in Bramble.
     - client_id: memos
       client_name: Memos
       client_secret: {{ secret "/secrets/MEMOS_CLIENT_SECRET_DIGEST" | msquote }}
@@ -189,8 +183,6 @@ identity_providers:
       access_token_signed_response_alg: none
       userinfo_signed_response_alg: none
       token_endpoint_auth_method: client_secret_basic
-    # Configured in the Immich UI (Administration > Settings > OAuth); plaintext secret in Bramble.
-    # app.immich:///oauth-callback is the mobile app's redirect.
     - client_id: immich
       client_name: Immich
       client_secret: {{ secret "/secrets/IMMICH_CLIENT_SECRET_DIGEST" | msquote }}
