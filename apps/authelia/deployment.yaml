@@ -35,6 +35,10 @@ spec:
           value: /secrets/SESSION_SECRET
         - name: AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE
           value: /secrets/STORAGE_ENCRYPTION_KEY
+        - name: AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET_FILE
+          value: /secrets/OIDC_HMAC_SECRET
+        - name: X_AUTHELIA_CONFIG_FILTERS
+          value: template
         ports:
         - containerPort: 9091
         readinessProbe:

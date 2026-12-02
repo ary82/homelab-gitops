@@ -38,3 +38,36 @@ storage:
 notifier:
   filesystem:
     filename: /data/notification.txt
+identity_providers:
+  oidc:
+    jwks:
+    - key_id: main
+      algorithm: RS256
+      use: sig
+      key:
+        ? secret "/secrets/OIDC_JWKS_KEY" | mindent 8 "|" | msquote:
+        :
+    clients:
+    - client_id: beszel
+      client_name: Beszel
+      client_secret:
+        ? secret "/secrets/BESZEL_CLIENT_SECRET_DIGEST" | msquote:
+        :
+      public: false
+      authorization_policy: one_factor
+      consent_mode: implicit
+      require_pkce: true
+      pkce_challenge_method: S256
+      redirect_uris:
+      - https://beszel.homelab.ary82.dev/api/oauth2-redirect
+      scopes:
+      - openid
+      - email
+      - profile
+      response_types:
+      - code
+      grant_types:
+      - authorization_code
+      access_token_signed_response_alg: none
+      userinfo_signed_response_alg: none
+      token_endpoint_auth_method: client_secret_basic
