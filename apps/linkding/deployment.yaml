@@ -24,6 +24,22 @@ spec:
           value: "https://linkding.homelab.ary82.dev"
         - name: TZ
           value: Asia/Kolkata
+        # OIDC via Authelia; password login stays enabled
+        - name: LD_ENABLE_OIDC
+          value: "True"
+        - name: OIDC_RP_CLIENT_ID
+          value: linkding
+        - name: OIDC_OP_AUTHORIZATION_ENDPOINT
+          value: https://auth.homelab.ary82.dev/api/oidc/authorization
+        - name: OIDC_OP_TOKEN_ENDPOINT
+          value: https://auth.homelab.ary82.dev/api/oidc/token
+        - name: OIDC_OP_USER_ENDPOINT
+          value: https://auth.homelab.ary82.dev/api/oidc/userinfo
+        - name: OIDC_OP_JWKS_ENDPOINT
+          value: https://auth.homelab.ary82.dev/jwks.json
+        envFrom:
+        - secretRef:
+            name: linkding-oidc
         ports:
         - containerPort: 9090
         readinessProbe:

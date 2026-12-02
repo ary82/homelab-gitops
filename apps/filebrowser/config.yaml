@@ -11,3 +11,20 @@ data:
         - path: /documents
           config:
             defaultEnabled: true
+    http:
+      # Behind Traefik: build the OIDC redirect_uri from X-Forwarded-* (https), only from pod IPs
+      trustProxyHeaders: true
+      trustedProxies:
+        - 10.42.0.0/16
+    auth:
+      methods:
+        password:
+          enabled: true # keep password login
+        oidc:
+          enabled: true
+          clientId: filebrowser # secret: FILEBROWSER_OIDC_CLIENT_SECRET env (filebrowser-oidc Secret)
+          issuerUrl: https://auth.homelab.ary82.dev
+          scopes: openid email profile groups
+          userIdentifier: preferred_username # matches the File Browser username
+          adminGroup: admins
+          groupsClaim: groups
