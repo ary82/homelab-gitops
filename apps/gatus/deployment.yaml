@@ -16,19 +16,19 @@ spec:
         app: gatus
     spec:
       enableServiceLinks: false
-      # *.sb.ary82.dev resolves to the Tailscale IP; send checks via the node's
+      # *.homelab.ary82.dev resolves to the Tailscale IP; send checks via the node's
       # LAN IP instead so they hit Traefik (and its real certs) without relying on
       # pod -> tailnet routing
       hostAliases:
       - ip: 192.168.1.101
         hostnames:
-        - immich.sb.ary82.dev
-        - files.sb.ary82.dev
-        - memos.sb.ary82.dev
-        - ezbook.sb.ary82.dev
-        - gatus.sb.ary82.dev
-        - beszel.sb.ary82.dev
-        - linkding.sb.ary82.dev
+        - immich.homelab.ary82.dev
+        - files.homelab.ary82.dev
+        - memos.homelab.ary82.dev
+        - ezbook.homelab.ary82.dev
+        - gatus.homelab.ary82.dev
+        - beszel.homelab.ary82.dev
+        - linkding.homelab.ary82.dev
       securityContext:
         runAsUser: 65534
         runAsGroup: 65534
@@ -105,7 +105,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
 spec:
   rules:
-  - host: gatus.sb.ary82.dev
+  - host: gatus.homelab.ary82.dev
     http:
       paths:
       - path: /
@@ -117,4 +117,4 @@ spec:
               number: 8080
   tls:
   - hosts:
-    - gatus.sb.ary82.dev
+    - gatus.homelab.ary82.dev

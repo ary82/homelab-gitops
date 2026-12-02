@@ -72,7 +72,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
 spec:
   rules:
-  - host: immich.sb.ary82.dev
+  - host: immich.homelab.ary82.dev
     http:
       paths:
       - path: /
@@ -84,4 +84,4 @@ spec:
               number: 2283
   tls:
   - hosts:
-    - immich.sb.ary82.dev
+    - immich.homelab.ary82.dev
