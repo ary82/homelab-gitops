@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lldap
+  namespace: lldap
+spec:
+  replicas: 1
+  strategy: # SQLite: one writer
+    type: Recreate
+  selector:
+    matchLabels:
+      app: lldap
+  template:
+    metadata:
+      labels:
+        app: lldap
+    spec:
+      enableServiceLinks: false
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+      containers:
+      - name: lldap
+        image: docker.io/lldap/lldap:v0.6.3-alpine-rootless@sha256:ba2c50930ea998eefd5454aa678a7977448019248b1827da87d330df0b71c284
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        - name: LLDAP_LDAP_BASE_DN
+          value: dc=homelab,dc=ary82,dc=dev
+        - name: LLDAP_HTTP_URL
+          value: https://lldap.homelab.ary82.dev
+        - name: LLDAP_DATABASE_URL
+          value: sqlite:///data/users.db?mode=rwc
+        - name: LLDAP_KEY_FILE
+          value: "" # server key is derived from LLDAP_KEY_SEED
+        envFrom:
+        - secretRef:
+            name: lldap-secrets
+        ports:
+        - name: ldap
+          containerPort: 3890
+        - name: http
+          containerPort: 17170
+        readinessProbe:
+          tcpSocket:
+            port: 3890
+          initialDelaySeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 17170
+          initialDelaySeconds: 30
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            memory: 128Mi
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lldap
+  namespace: lldap
+spec:
+  selector:
+    app: lldap
+  ports:
+  - name: ldap
+    port: 3890
+  - name: http
+    port: 17170
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: lldap
+  namespace: lldap
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
+spec:
+  rules:
+  - host: lldap.homelab.ary82.dev
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: lldap
+            port:
+              number: 17170
+  tls:
+  - hosts:
+    - lldap.homelab.ary82.dev

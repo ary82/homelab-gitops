@@ -108,6 +108,18 @@ data:
       alerts:
       - type: discord
 
+    - name: lldap
+      group: apps
+      url: https://lldap.homelab.ary82.dev/
+      interval: 2m
+      client:
+        timeout: 10s
+      conditions:
+      - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 336h"
+      alerts:
+      - type: discord
+
     - name: gatus
       group: apps
       url: https://gatus.homelab.ary82.dev/health
