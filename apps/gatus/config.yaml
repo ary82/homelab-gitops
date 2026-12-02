@@ -96,6 +96,18 @@ data:
       alerts:
       - type: discord
 
+    - name: authelia
+      group: apps
+      url: https://auth.homelab.ary82.dev/api/health
+      interval: 2m
+      client:
+        timeout: 10s
+      conditions:
+      - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 336h"
+      alerts:
+      - type: discord
+
     - name: gatus
       group: apps
       url: https://gatus.homelab.ary82.dev/health
