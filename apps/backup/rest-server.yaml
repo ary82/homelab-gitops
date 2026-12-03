@@ -1,0 +1,116 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rest-server
+  namespace: backup
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: rest-server
+  template:
+    metadata:
+      labels:
+        app: rest-server
+    spec:
+      enableServiceLinks: false
+      nodeSelector:
+        role: backup
+      tolerations:
+      - key: dedicated
+        operator: Equal
+        value: backup
+        effect: NoSchedule
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+      containers:
+      - name: rest-server
+        image: docker.io/restic/rest-server:0.15.0@sha256:5922067eb6f1ed8a632bc56101677ab4968a3b88a28806423e95ebb5eeecdebb
+        command:
+        - rest-server
+        args:
+        - --path=/data
+        - --listen=:8000
+        - --htpasswd-file=/auth/.htpasswd
+        - --append-only
+        - --private-repos
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - containerPort: 8000
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 30
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            memory: 256Mi
+        volumeMounts:
+        - name: repos
+          mountPath: /data
+        - name: htpasswd
+          mountPath: /auth
+          readOnly: true
+      volumes:
+      - name: repos
+        hostPath:
+          path: /mnt/hdd-sg/restic
+          type: Directory
+      - name: htpasswd
+        secret:
+          secretName: rest-server-htpasswd
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rest-server
+  namespace: backup
+spec:
+  selector:
+    app: rest-server
+  ports:
+  - port: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: rest-server
+  namespace: backup
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
+spec:
+  rules:
+  - host: restic.homelab.ary82.dev
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: rest-server
+            port:
+              number: 8000
+  tls:
+  - hosts:
+    - restic.homelab.ary82.dev

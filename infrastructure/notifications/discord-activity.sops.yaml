@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: discord-activity-webhook
+  namespace: flux-system
+type: Opaque
+stringData:
+  address: ENC[AES256_GCM,data:prlZ5299FNuOiih5Zd3pv4OyQnyNQELgOnKTmO6nbdFBJsno4PjwWoyBBpSWkkxOAXBuCxdT3L07x/Mn9IQ5nLKpeYeh8nB67aQMM7tbI2t+HVVj38+yCAcqmTM96a7DdTvM6ha1+nd7gAl+qTDtzL2+X3XCUKbioQ==,iv:CTs5GuG5c0YDq/uaabesE4vqt3esN9vZSYzvovcKNUc=,tag:pgSC+PVIQeTFktJ4VLgplg==,type:str]
+sops:
+  age:
+  - enc: |
+      -----BEGIN AGE ENCRYPTED FILE-----
+      YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBGNEJKTkRicm9TOGZJb3Bn
+      Vkl5U3dDTGlHUmw4d01CY044RnBhWnFPMFhFCnpFcFpXVFhqc0ZQNVJ2VVlZTUZi
+      U1IxbmdrOER2bXdvbStuWWpsRmZPL28KLS0tIEZNRHdRRFozYWdJc0tJWjR0aC9w
+      RTE1dDI3elFRSnI5QjhnRHlldUlocXcKFQ80SnbKRcRldm5YqcNVG3fLBZbxu/uy
+      xAZC76hm0KcvcGidUldVQMPjlNXwZBLMykV3zox8Yo3al2UiT8HRVQ==
+      -----END AGE ENCRYPTED FILE-----
+    recipient: age1d6xqd347exw9h6c9t40jj65wpygf5lejllkv2ksmlw9z0rq2tcxsp30ykl
+  encrypted_regex: ^(data|stringData)$
+  lastmodified: "2026-12-03T13:09:33Z"
+  mac: ENC[AES256_GCM,data:K43A1qdoqIOuvV4EQKpS5JTUZCX2Mj61CsQjCXpbbpZAhKd+JCkwTmwgWUL6NS85JgEF8eWiqaeJKup6JKRzc9XGHF+l/13X6oSwJlp/Rp44vhc6PmHrUNWkzIAwOPIhNc9oGF6ZYmqEScojg0aNtLi8954q+7gMDkaC1bPvDoc=,iv:eXQTMJZF33XxHT5sjZXGmL0cuApFEfhUO0ZmZk1pUuc=,tag:VcU5xKBj7R3X0Q+qa6xfXQ==,type:str]
+  version: 3.13.3

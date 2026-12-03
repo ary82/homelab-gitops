@@ -4,7 +4,7 @@ metadata:
   name: pspcl-watcher
   namespace: pspcl-watcher
 spec:
-  schedule: "0 0,6,12,18 * * *"
+  schedule: "0 2,8,14,20 * * *"
   timeZone: Asia/Kolkata
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 3600
@@ -27,11 +27,17 @@ spec:
           - name: watcher
             image: docker.io/library/python:3.15.2-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
             command:
-            - "python"
-            - "/app/watcher.py"
+            - sh
+            - -c
+            - |
+              wget -q -T 10 -O /dev/null "$HEALTHCHECK_URL/start" || true
+              out=$(python /app/watcher.py 2>&1); rc=$?
+              printf '%s\n' "$out"
+              wget -q -T 10 -O /dev/null --post-data "$(printf '%s' "$out" | tail -c 10000)" "$HEALTHCHECK_URL/$rc" || true
+              exit $rc
             envFrom:
             - secretRef:
-                name: pspcl-watcher # DISCORD_WEBHOOK_URL, KEYWORDS
+                name: pspcl-watcher
             env:
             - name: STATE_FILE
               value: /state/seen.json
