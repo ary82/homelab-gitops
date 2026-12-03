@@ -22,18 +22,20 @@ spec:
         effect: NoSchedule
       containers:
       - name: agent
-        image: docker.io/henrygd/beszel-agent:0.21.2@sha256:343254226ae57a5cc6f8c23c755b1464730aba2abc7043116a2e222711ec6e1a
+        image: docker.io/henrygd/beszel-agent:0.21.2-alpine@sha256:2ea69d4c9a6690d07368d50762cf606281d96b447cdd411855c87ff4027465d9 # -alpine ships smartctl
         env:
         - name: LISTEN
           value: "45876"
+        # ElysianLab's USB backup drive can't report SMART through its enclosure
+        - name: EXCLUDE_SMART
+          value: /dev/sdc
         - name: KEY
           value: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPJzjbPGWNTqDyKVc5UlyuNpAct++4LL+anQiWz+n2Q0 beszel-hub"
+        # privileged: smartctl needs raw disk access (SG_IO, CAP_SYS_RAWIO); Kubernetes has no
+        # per-device grant like Docker's `devices:`. Agent only accepts the hub's SSH key.
         securityContext:
-          allowPrivilegeEscalation: false
+          privileged: true
           readOnlyRootFilesystem: true
-          capabilities:
-            drop:
-            - ALL
         resources:
           requests:
             cpu: 10m
