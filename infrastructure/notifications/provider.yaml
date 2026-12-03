@@ -1,10 +1,21 @@
 apiVersion: notification.toolkit.fluxcd.io/v1
 kind: Provider
 metadata:
-  name: discord
+  name: discord-alerts
   namespace: flux-system
 spec:
   type: discord
   username: SeleneBox | Flux
   secretRef:
-    name: discord-webhook
+    name: discord-alerts-webhook
+---
+apiVersion: notification.toolkit.fluxcd.io/v1
+kind: Provider
+metadata:
+  name: discord-activity
+  namespace: flux-system
+spec:
+  type: discord
+  username: SeleneBox | Flux
+  secretRef:
+    name: discord-activity-webhook

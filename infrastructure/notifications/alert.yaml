@@ -1,11 +1,35 @@
+# Errors -> #homelab-alerts
 apiVersion: notification.toolkit.fluxcd.io/v1
 kind: Alert
 metadata:
-  name: homelab
+  name: homelab-errors
   namespace: flux-system
 spec:
   providerRef:
-    name: discord
+    name: discord-alerts
+  eventSeverity: error
+  eventSources:
+  - kind: GitRepository
+    name: "*"
+  - kind: Kustomization
+    name: "*"
+  - kind: HelmRepository
+    name: "*"
+  - kind: HelmRelease
+    name: "*"
+    namespace: traefik
+  exclusionList:
+  - "^Dependencies do not meet ready condition"
+---
+# Info -> #homelab-activity
+apiVersion: notification.toolkit.fluxcd.io/v1
+kind: Alert
+metadata:
+  name: homelab-activity
+  namespace: flux-system
+spec:
+  providerRef:
+    name: discord-activity
   eventSeverity: info
   eventSources:
   - kind: GitRepository

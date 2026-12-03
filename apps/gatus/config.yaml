@@ -120,6 +120,18 @@ data:
       alerts:
       - type: discord
 
+    - name: rest-server
+      group: backup
+      url: https://restic.homelab.ary82.dev/healthz
+      interval: 2m
+      client:
+        timeout: 10s
+      conditions:
+      - "[STATUS] == 204"
+      - "[CERTIFICATE_EXPIRATION] > 336h"
+      alerts:
+      - type: discord
+
     - name: gatus
       group: apps
       url: https://gatus.homelab.ary82.dev/health
