@@ -9,3 +9,5 @@ resources:
 - valkey.yaml
 - ml.yaml
 - server.yaml
+- restic.sops.yaml
+- backup.yaml
