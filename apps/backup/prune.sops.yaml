@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: restic-prune
+  namespace: backup
+type: Opaque
+stringData:
+  RESTIC_PASSWORD_IMMICH: ENC[AES256_GCM,data:/GWBppIsMYYfg7DMRAS4iUoCiksgAvtOcyO1RK1DNhSKtNR2Sp0LKdw3,iv:+9j9wyd71p7wOLKDiKKn/zi3XrnPMGiWvdi3v1D2ZjE=,tag:37diO7/g8DSnKPDZ4XiGbg==,type:str]
+  HEALTHCHECK_URL: ENC[AES256_GCM,data:DqHFI1N+icL/SuHFTrE1shTHltecJncLS6M83SBauHoFP61q16reuc25Tfb0PQMFYyIDCSPFIiw=,iv:K0FxOywjW/FJ2OgEh84EdXSTxN9bY/rpMKVNVE4RoYs=,tag:ZnNk+PK7AfrOn9CCjxc58g==,type:str]
+sops:
+  age:
+  - enc: |
+      -----BEGIN AGE ENCRYPTED FILE-----
+      YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBCRkhXVGoyUjdKZ2VvMHc4
+      bjlHZlVqbU16SlZ1YncwQndocUxqbkFOK21VCmFmVkFqN2hLaUt4bWhGdTBNN3dK
+      WlBEY1puWGhvVHR0RUVxU21EUlhsdFUKLS0tIDk2UVVVSlNmb0hFdTdMTWFIT3NN
+      d2NidUZxbG00bTNWSVBMeEZYVkVmbGcKJi4tBjblBvyq23uiQcAgp9jhrkMXEvWF
+      FZpqAD4mmooDO4NYqmuiT0y/5HZr0MoeWTWOL0RzqxJ4AxQg3vYB7w==
+      -----END AGE ENCRYPTED FILE-----
+    recipient: age1d6xqd347exw9h6c9t40jj65wpygf5lejllkv2ksmlw9z0rq2tcxsp30ykl
+  encrypted_regex: ^(data|stringData)$
+  lastmodified: "2026-12-03T13:58:10Z"
+  mac: ENC[AES256_GCM,data:ncs6Pce6/PQOMcd+XsxukFRpff+d6ggGoxjp2kfg9c28HGzGjdzQFPNNYbo7kLQUwSS9bdixyvbOei6L5ziOxsy20Q3ve6Eh1uf0TiH8PZEiwS2S1RuCuhl+BGLueZNX05MC16DPnyFmThEVfwV9UXXpA2ywUlC2dFmFPN/Lb5I=,iv:/JEr8D+3qt3Ul6SaVWbWA3gg7ht47onP7NghnyIBot0=,tag:qdZp6mlL2EtAmoSiQugKqw==,type:str]
+  version: 3.13.3

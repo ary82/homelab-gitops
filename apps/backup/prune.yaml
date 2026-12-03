@@ -1,0 +1,94 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: restic-prune
+  namespace: backup
+spec:
+  schedule: "0 5 * * 0"
+  timeZone: Asia/Kolkata
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 14400
+      template:
+        spec:
+          restartPolicy: Never
+          enableServiceLinks: false
+          nodeSelector:
+            role: backup
+          tolerations:
+          - key: dedicated
+            operator: Equal
+            value: backup
+            effect: NoSchedule
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+          containers:
+          - name: restic
+            image: docker.io/restic/restic:0.19.1@sha256:136600b6ff6843d61d355f7f71f460a166429f35de6fd11b568fece3c9a4d510
+            command:
+            - sh
+            - -c
+            - |
+              wget -q -T 10 -O /dev/null "$HEALTHCHECK_URL/start" || true
+              out=$( (
+                fail=0
+                for repo in $REPOS; do
+                  echo "== $repo"
+                  export RESTIC_REPOSITORY="/data/selenebox/$repo"
+                  if [ ! -f "$RESTIC_REPOSITORY/config" ]; then echo "not initialised yet, skipping"; continue; fi
+                  var="RESTIC_PASSWORD_$(echo "$repo" | tr 'a-z-' 'A-Z_')"
+                  eval "export RESTIC_PASSWORD=\"\${$var:-}\""
+                  if [ -z "$RESTIC_PASSWORD" ]; then echo "missing $var"; fail=1; continue; fi
+                  restic forget --keep-daily 7 --keep-weekly 8 --keep-monthly 24 --keep-yearly 10 --prune || fail=1
+                  restic check --read-data-subset=10% || fail=1
+                done
+                exit $fail
+              ) 2>&1 ); rc=$?
+              printf '%s\n' "$out"
+              wget -q -T 10 -O /dev/null --post-data "$(printf '%s' "$out" | tail -c 10000)" "$HEALTHCHECK_URL/$rc" || true
+              exit $rc
+            envFrom:
+            - secretRef:
+                name: restic-prune
+            env:
+            - name: REPOS
+              value: immich
+            - name: RESTIC_CACHE_DIR
+              value: /cache
+            - name: TZ
+              value: Asia/Kolkata
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                - ALL
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                memory: 1Gi
+            volumeMounts:
+            - name: repos
+              mountPath: /data
+            - name: cache
+              mountPath: /cache
+            - name: tmp
+              mountPath: /tmp
+          volumes:
+          - name: repos
+            hostPath:
+              path: /mnt/hdd-sg/restic
+              type: Directory
+          - name: cache
+            emptyDir: {}
+          - name: tmp
+            emptyDir: {}

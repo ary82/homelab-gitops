@@ -1,0 +1,72 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: restic-backup
+  namespace: immich
+spec:
+  schedule: "0 3 * * *"
+  timeZone: Asia/Kolkata
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 21600
+      template:
+        spec:
+          restartPolicy: Never
+          enableServiceLinks: false
+          containers:
+          - name: restic
+            image: docker.io/restic/restic:0.19.1@sha256:136600b6ff6843d61d355f7f71f460a166429f35de6fd11b568fece3c9a4d510
+            command:
+            - sh
+            - -c
+            - |
+              wget -q -T 10 -O /dev/null "$HEALTHCHECK_URL/start" || true
+              out=$( {
+                restic cat config >/dev/null 2>&1 || restic init
+                restic backup /data --host selenebox --tag immich \
+                  --exclude /data/thumbs --exclude /data/encoded-video
+              } 2>&1 ); rc=$?
+              printf '%s\n' "$out"
+              wget -q -T 10 -O /dev/null --post-data "$(printf '%s' "$out" | tail -c 10000)" "$HEALTHCHECK_URL/$rc" || true
+              exit $rc
+            envFrom:
+            - secretRef:
+                name: restic
+            env:
+            - name: RESTIC_CACHE_DIR
+              value: /cache
+            - name: TZ
+              value: Asia/Kolkata
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                - ALL
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                memory: 1Gi
+            volumeMounts:
+            - name: library
+              mountPath: /data
+              readOnly: true
+            - name: cache
+              mountPath: /cache
+            - name: tmp
+              mountPath: /tmp
+          volumes:
+          - name: library
+            persistentVolumeClaim:
+              claimName: library
+          - name: cache
+            emptyDir: {}
+          - name: tmp
+            emptyDir: {}

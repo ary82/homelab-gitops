@@ -4,3 +4,5 @@ resources:
 - namespace.yaml
 - htpasswd.sops.yaml
 - rest-server.yaml
+- prune.sops.yaml
+- prune.yaml
