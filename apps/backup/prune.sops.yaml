@@ -7,6 +7,7 @@ type: Opaque
 stringData:
   RESTIC_PASSWORD_IMMICH: ENC[AES256_GCM,data:/GWBppIsMYYfg7DMRAS4iUoCiksgAvtOcyO1RK1DNhSKtNR2Sp0LKdw3,iv:+9j9wyd71p7wOLKDiKKn/zi3XrnPMGiWvdi3v1D2ZjE=,tag:37diO7/g8DSnKPDZ4XiGbg==,type:str]
   HEALTHCHECK_URL: ENC[AES256_GCM,data:DqHFI1N+icL/SuHFTrE1shTHltecJncLS6M83SBauHoFP61q16reuc25Tfb0PQMFYyIDCSPFIiw=,iv:K0FxOywjW/FJ2OgEh84EdXSTxN9bY/rpMKVNVE4RoYs=,tag:ZnNk+PK7AfrOn9CCjxc58g==,type:str]
+  RESTIC_PASSWORD_DEFAULT: ENC[AES256_GCM,data:qHkLcg368G+VPuYGr9OHm8tsw4FQKNeG0zgTmpqv3Hh069Y4eIAcitRK,iv:MjbA/X/yWciNFs+g2KWczaY2wPYrrCT4e2uVV/Zhu1Q=,tag:VbNykDOaCATsTHgQa23UMw==,type:str]
 sops:
   age:
   - enc: |
@@ -19,6 +20,6 @@ sops:
       -----END AGE ENCRYPTED FILE-----
     recipient: age1d6xqd347exw9h6c9t40jj65wpygf5lejllkv2ksmlw9z0rq2tcxsp30ykl
   encrypted_regex: ^(data|stringData)$
-  lastmodified: "2026-12-03T13:58:10Z"
-  mac: ENC[AES256_GCM,data:ncs6Pce6/PQOMcd+XsxukFRpff+d6ggGoxjp2kfg9c28HGzGjdzQFPNNYbo7kLQUwSS9bdixyvbOei6L5ziOxsy20Q3ve6Eh1uf0TiH8PZEiwS2S1RuCuhl+BGLueZNX05MC16DPnyFmThEVfwV9UXXpA2ywUlC2dFmFPN/Lb5I=,iv:/JEr8D+3qt3Ul6SaVWbWA3gg7ht47onP7NghnyIBot0=,tag:qdZp6mlL2EtAmoSiQugKqw==,type:str]
+  lastmodified: "2026-12-04T06:22:13Z"
+  mac: ENC[AES256_GCM,data:CPhJOuscwR/TZQT/dmwnmbFMzOKjMI/n3BgIHiOW3siZhWC3y0Hd8v0ozJZ4qBeEakK2TNipg4+VHGHTsEWJaGQKd9SXSdgmNer5+J+0WpOeBHpHVCUCDQ72m1E/UlqPCyKA0VMx26bBVY5DYqml6M6CgxQ88rhSOgZ83UKWaEQ=,iv:33kP9eV+sxhUeyIl2cojX/qqBHXrHVQhqD/CMbY1/5U=,tag:ZqBdnOaT5eyLhw/Od4QcZw==,type:str]
   version: 3.13.3

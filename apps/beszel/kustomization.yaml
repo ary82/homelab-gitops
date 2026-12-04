@@ -1,8 +1,13 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+namespace: beszel
 resources:
 - namespace.yaml
 - storage.yaml
 - hub.yaml
 - agent.yaml
 - secret.sops.yaml
+- restic.sops.yaml
+- backup.yaml
+components:
+- ../../components/restic-backup

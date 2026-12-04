@@ -10,8 +10,8 @@ data:
       path: /data/data.db
 
     ui:
-      title: SeleneBox status
-      header: SeleneBox
+      title: Services status
+      header: Gatus
 
     alerting:
       discord:
