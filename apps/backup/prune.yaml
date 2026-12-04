@@ -44,8 +44,9 @@ spec:
                   export RESTIC_REPOSITORY="/data/selenebox/$repo"
                   if [ ! -f "$RESTIC_REPOSITORY/config" ]; then echo "not initialised yet, skipping"; continue; fi
                   var="RESTIC_PASSWORD_$(echo "$repo" | tr 'a-z-' 'A-Z_')"
-                  eval "export RESTIC_PASSWORD=\"\${$var:-}\""
-                  if [ -z "$RESTIC_PASSWORD" ]; then echo "missing $var"; fail=1; continue; fi
+                  # per-repo override, else the shared repo password
+                  eval "export RESTIC_PASSWORD=\"\${$var:-\${RESTIC_PASSWORD_DEFAULT:-}}\""
+                  if [ -z "$RESTIC_PASSWORD" ]; then echo "missing $var and RESTIC_PASSWORD_DEFAULT"; fail=1; continue; fi
                   restic forget --keep-daily 7 --keep-weekly 8 --keep-monthly 24 --keep-yearly 10 --prune || fail=1
                   restic check --read-data-subset=10% || fail=1
                 done
@@ -59,7 +60,7 @@ spec:
                 name: restic-prune
             env:
             - name: REPOS
-              value: immich
+              value: immich memos linkding ezbookkeeping filebrowser authelia lldap beszel
             - name: RESTIC_CACHE_DIR
               value: /cache
             - name: TZ

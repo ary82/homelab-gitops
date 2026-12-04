@@ -1,11 +1,16 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+namespace: authelia
 resources:
 - namespace.yaml
 - secrets.sops.yaml
 - storage.yaml
 - deployment.yaml
 - middleware.yaml
+- restic.sops.yaml
+- backup.yaml
+components:
+- ../../components/restic-backup
 configMapGenerator:
 - name: authelia-config
   namespace: authelia

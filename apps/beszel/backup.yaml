@@ -1,0 +1,101 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: restic-backup
+  namespace: beszel
+spec:
+  schedule: "30 3 * * *"
+  timeZone: Asia/Kolkata
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 3600
+      template:
+        spec:
+          restartPolicy: Never
+          enableServiceLinks: false
+          securityContext:
+            runAsUser: 65534
+            runAsGroup: 65534
+            runAsNonRoot: true
+          initContainers:
+          - name: restic-bin
+            image: docker.io/restic/restic:0.20.0@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
+            command:
+            - "cp"
+            - "/usr/bin/restic"
+            - "/tools/restic"
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                - ALL
+            volumeMounts:
+            - name: tools
+              mountPath: /tools
+          containers:
+          - name: backup
+            image: docker.io/library/python:3.15.2-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
+            command:
+            - "python"
+            - "/scripts/backup.py"
+            envFrom:
+            - secretRef:
+                name: restic
+            env:
+            - name: BACKUP_TAG
+              value: beszel
+            - name: BACKUP_PATHS
+              value: /beszel_data
+            - name: RESTIC_CACHE_DIR
+              value: /cache
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: TZ
+              value: Asia/Kolkata
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                - ALL
+            resources:
+              requests:
+                cpu: 50m
+                memory: 64Mi
+              limits:
+                memory: 512Mi
+            volumeMounts:
+            - name: data
+              mountPath: /beszel_data
+            - name: script
+              mountPath: /scripts
+              readOnly: true
+            - name: tools
+              mountPath: /tools
+            - name: snapshot
+              mountPath: /snapshot
+            - name: cache
+              mountPath: /cache
+            - name: tmp
+              mountPath: /tmp
+          volumes:
+          - name: data
+            persistentVolumeClaim:
+              claimName: data
+          - name: script
+            configMap:
+              name: restic-backup-script
+          - name: tools
+            emptyDir: {}
+          - name: snapshot
+            emptyDir: {}
+          - name: cache
+            emptyDir: {}
+          - name: tmp
+            emptyDir: {}

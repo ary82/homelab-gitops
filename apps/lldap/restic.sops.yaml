@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: restic
+  namespace: lldap
+type: Opaque
+stringData:
+  RESTIC_REPOSITORY: ENC[AES256_GCM,data:lMGn3hMhRL6x2b40DFtHjgY2ooeEuDj/SzzQbGHczODG6wRJy4mm3KY4Vx1XCzFcw2dc7mSFoWxv1qydtHBeF5jugnP4x2ZOxV5reTOgGgt4Ut4tfpkqxT9X7kvlosuIrNV+Mz+0v85AXo8=,iv:ulcYy+W8MKPAajYN33cU5QTq+OexhfT6pRHx3MOKwv8=,tag:G6G4JgfmhXj4z/BBMkdCnw==,type:str]
+  RESTIC_PASSWORD: ENC[AES256_GCM,data:XAtG0G0DGXKFzagoiYcIeR7zL88KCTRQr2g7cQRNB/5hhvVRnJ968VcG,iv:/axeuyq55pOIO1NaEU/dhp6YOuExLXZaImgnM/lNxm0=,tag:WdzEYGnE99v6qwB6+9kZzA==,type:str]
+  HEALTHCHECK_URL: ENC[AES256_GCM,data:4mCeCRlvZ2MVlF8piG+dCNZKjCSFScB6KTFWwdh3knXogIcom5Ya6VCyzEQx5eqzgG7pSxIGPig=,iv:4hXg4w+77wXyPr6nXvJGqxPiYbamKHKnCdKEvHQ9q28=,tag:qffru0Cqg8Ju5IEKcKcfhA==,type:str]
+sops:
+  age:
+  - enc: |
+      -----BEGIN AGE ENCRYPTED FILE-----
+      YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoZ01NbjdGQ1hBL3RMcWFL
+      RENqRDNQS3ZXSDZvZmpRQU1RN1lhWk9jYndnCkxsVVlDZVNzbzNpeWxIaHBYZDM3
+      ZGJIdlVEcXh5VFZRUVFRR2xhdEt3UlkKLS0tIHMrN1Eva0Ezd241T295b0trV1hK
+      RlNYMS9kWVVsdUY1ZElkV1M4Rk1CMm8KWhmxNmDCNyYLVtY5iSpmTo2odYVBvBLw
+      4GRaCWBEgev6I9NVh72cvyI234dHT6UMcPQ9yn+2a7cO9mMAW0977w==
+      -----END AGE ENCRYPTED FILE-----
+    recipient: age1d6xqd347exw9h6c9t40jj65wpygf5lejllkv2ksmlw9z0rq2tcxsp30ykl
+  encrypted_regex: ^(data|stringData)$
+  lastmodified: "2026-12-04T06:22:00Z"
+  mac: ENC[AES256_GCM,data:w8Wn+FAldkUc7zxgeYgWOZmUEhDYmlxLr3qSW6M7wrFtQjNBV2jaCnrNrdqqp5FTtxRqWnQJ9Cw01gqMTPr40axQm9FCxFSxnTz75qUQuZsgwsvQSOgamx3NuDNIRKgoISY/Ux4llYWlKvXveeN8VXn85SU/r37CUOGUZCxgBCU=,iv:feo14Lk92p+qtk+IBw7D17WYLOsof6bHR/Fs2/kA1Jc=,tag:/1/zP2IGuZH2lsyjCJv3gA==,type:str]
+  version: 3.13.3
