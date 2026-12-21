@@ -46,10 +46,15 @@ spec:
         volumeMounts:
         - name: library
           mountPath: /data
+        - name: cache
+          mountPath: /cache
       volumes:
       - name: library
         persistentVolumeClaim:
           claimName: library
+      - name: cache
+        persistentVolumeClaim:
+          claimName: server-cache
 ---
 apiVersion: v1
 kind: Service
