@@ -1,0 +1,140 @@
+version: 0.18-0
+mqtt:
+  enabled: false
+telemetry:
+  version_check: false
+tls:
+  enabled: false
+auth:
+  enabled: false
+proxy:
+  header_map:
+    user: remote-user
+    role: remote-groups
+    role_map:
+      admin:
+      - admins
+      viewer:
+      - frigate
+  default_role: viewer
+  separator: ","
+  logout_url: https://auth.homelab.ary82.dev/logout
+detectors:
+  ov:
+    type: openvino
+    device: GPU
+model:
+  width: 300
+  height: 300
+  input_tensor: nhwc
+  input_pixel_format: bgr
+  path: /openvino-model/ssdlite_mobilenet_v2.xml
+  labelmap_path: /openvino-model/coco_91cl_bkgr.txt
+ffmpeg:
+  hwaccel_args: preset-vaapi
+objects:
+  track:
+  - person
+  - car
+  - dog
+  - cat
+detect:
+  enabled: true
+  width: 704
+  height: 576
+  fps: 5
+record:
+  enabled: true
+  continuous:
+    days: 0
+  motion:
+    days: 3
+  alerts:
+    retain:
+      days: 14
+  detections:
+    retain:
+      days: 7
+snapshots:
+  enabled: true
+  retain:
+    default: 14
+go2rtc:
+  streams:
+    cam1:
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.6:554/stream1
+    cam1_sub:
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.6:554/
+    cam2:
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.24:554/stream1
+    cam2_sub:
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.24:554/
+    cam3:
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.32:554/stream1
+    cam3_sub:
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.32:554/
+    cam4:
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.55:554/stream1
+    cam4_sub:
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.55:554/
+cameras:
+  cam1:
+    ffmpeg:
+      inputs:
+      - path: rtsp://127.0.0.1:8554/cam1
+        input_args: preset-rtsp-restream
+        roles:
+        - record
+      - path: rtsp://127.0.0.1:8554/cam1_sub
+        input_args: preset-rtsp-restream
+        roles:
+        - detect
+    live:
+      streams:
+        Sub Stream: cam1_sub
+        Main Stream: cam1
+  cam2:
+    ffmpeg:
+      inputs:
+      - path: rtsp://127.0.0.1:8554/cam2
+        input_args: preset-rtsp-restream
+        roles:
+        - record
+      - path: rtsp://127.0.0.1:8554/cam2_sub
+        input_args: preset-rtsp-restream
+        roles:
+        - detect
+    live:
+      streams:
+        Sub Stream: cam2_sub
+        Main Stream: cam2
+  cam3:
+    ffmpeg:
+      inputs:
+      - path: rtsp://127.0.0.1:8554/cam3
+        input_args: preset-rtsp-restream
+        roles:
+        - record
+      - path: rtsp://127.0.0.1:8554/cam3_sub
+        input_args: preset-rtsp-restream
+        roles:
+        - detect
+    live:
+      streams:
+        Sub Stream: cam3_sub
+        Main Stream: cam3
+  cam4:
+    ffmpeg:
+      inputs:
+      - path: rtsp://127.0.0.1:8554/cam4
+        input_args: preset-rtsp-restream
+        roles:
+        - record
+      - path: rtsp://127.0.0.1:8554/cam4_sub
+        input_args: preset-rtsp-restream
+        roles:
+        - detect
+    live:
+      streams:
+        Sub Stream: cam4_sub
+        Main Stream: cam4

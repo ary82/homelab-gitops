@@ -60,7 +60,7 @@ spec:
                 name: restic-prune
             env:
             - name: REPOS
-              value: immich memos linkding ezbookkeeping filebrowser authelia lldap beszel
+              value: immich memos linkding ezbookkeeping filebrowser authelia lldap beszel frigate
             - name: RESTIC_CACHE_DIR
               value: /cache
             - name: TZ
