@@ -29,6 +29,9 @@ spec:
         # ElysianLab's USB backup drive can't report SMART through its enclosure
         - name: EXCLUDE_SMART
           value: /dev/sdc
+        # NyxCore's dell_smm reports a disconnected EC slot as 126 °C
+        - name: SENSORS
+          value: "-dell_smm_11"
         - name: KEY
           value: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPJzjbPGWNTqDyKVc5UlyuNpAct++4LL+anQiWz+n2Q0 beszel-hub"
         # privileged: smartctl needs raw disk access (SG_IO, CAP_SYS_RAWIO); Kubernetes has no

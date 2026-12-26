@@ -5,3 +5,4 @@ resources:
 - secret.sops.yaml
 - heartbeat-selenebox.yaml
 - heartbeat-elysianlab.yaml
+- heartbeat-nyxcore.yaml
