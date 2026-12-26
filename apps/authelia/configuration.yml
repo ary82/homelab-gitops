@@ -19,6 +19,16 @@ authentication_backend:
 access_control:
   default_policy: deny
   rules:
+  # Frigate: version endpoint open for Gatus; UI for admins + the frigate group (viewers)
+  - domain: frigate.homelab.ary82.dev
+    resources:
+    - '^/api/version$'
+    policy: bypass
+  - domain: frigate.homelab.ary82.dev
+    subject:
+    - 'group:admins'
+    - 'group:frigate'
+    policy: one_factor
   # forward-auth apps
   - domain: '*.homelab.ary82.dev'
     subject: 'group:admins'

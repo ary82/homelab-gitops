@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: frigate
+resources:
+- namespace.yaml
+- secret.sops.yaml
+- storage.yaml
+- deployment.yaml
+- restic.sops.yaml
+- backup.yaml
+components:
+- ../../components/restic-backup
+configMapGenerator:
+- name: frigate-config
+  namespace: frigate
+  files:
+  - config.yml

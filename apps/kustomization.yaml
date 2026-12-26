@@ -13,3 +13,4 @@ resources:
 - lldap
 - authelia
 - pspcl-watcher
+- frigate
