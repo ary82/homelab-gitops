@@ -25,7 +25,7 @@ spec:
         fsGroup: 1000 # token file and volume readable/writable by uid 1000
       containers:
       - name: mailbox
-        image: ghcr.io/bramble-sh/mailbox:0.1.0
+        image: ghcr.io/bramble-sh/mailbox:0.1.0@sha256:88ee7a1a9bd646c3d8bfe618effdbffcd41e95664d8f19d2a41c19720f506d4a
         env:
         - name: DATA_DIR
           value: /data
