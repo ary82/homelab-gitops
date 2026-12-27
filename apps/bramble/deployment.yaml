@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mailbox
+  namespace: bramble
+spec:
+  replicas: 1
+  strategy: # SQLite: one writer
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mailbox
+  template:
+    metadata:
+      labels:
+        app: mailbox
+    spec:
+      enableServiceLinks: false
+      nodeSelector:
+        kubernetes.io/hostname: selenebox
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000 # token file and volume readable/writable by uid 1000
+      containers:
+      - name: mailbox
+        image: ghcr.io/bramble-sh/mailbox:0.1.0
+        env:
+        - name: DATA_DIR
+          value: /data
+        - name: MAILBOX_TOKEN_FILE
+          value: /run/secrets/mailbox/token
+        - name: QUOTA_BYTES
+          value: "536870912" # 512 MiB per mailbox (one per synced vault)
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        ports:
+        - name: http
+          containerPort: 7401
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 3
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 15
+          periodSeconds: 30
+        resources:
+          requests:
+            cpu: 10m
+            memory: 48Mi
+          limits:
+            memory: 256Mi
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: token
+          mountPath: /run/secrets/mailbox
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: data
+      - name: token
+        secret:
+          secretName: mailbox-token
+          defaultMode: 0440
+      - name: tmp
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mailbox
+  namespace: bramble
+spec:
+  selector:
+    app: mailbox
+  ports:
+  - port: 7401
+    targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mailbox
+  namespace: bramble
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
+spec:
+  rules:
+  - host: bramble.homelab.ary82.dev
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: mailbox
+            port:
+              number: 7401
+  tls:
+  - hosts:
+    - bramble.homelab.ary82.dev

@@ -132,6 +132,18 @@ data:
       alerts:
       - type: discord
 
+    - name: bramble-mailbox
+      group: apps
+      url: https://bramble.homelab.ary82.dev/health
+      interval: 2m
+      client:
+        timeout: 10s
+      conditions:
+      - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 336h"
+      alerts:
+      - type: discord
+
     - name: rest-server
       group: backup
       url: https://restic.homelab.ary82.dev/healthz
