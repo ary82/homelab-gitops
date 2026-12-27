@@ -20,6 +20,12 @@ spec:
   values:
     deployment:
       replicas: 1
+    # Keep the client's real IP (ServiceLB SNATs to the svclb pod otherwise), so Authelia can
+    # match network rules and the access log shows who connected. Only selenebox runs Traefik,
+    # and the wildcard DNS points there, so losing the other nodes' svclb forwarding is fine.
+    service:
+      spec:
+        externalTrafficPolicy: Local
     env:
     - name: PORKBUN_API_KEY
       valueFrom:

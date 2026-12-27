@@ -24,6 +24,11 @@ access_control:
     resources:
     - '^/api/version$'
     policy: bypass
+  # Android TV can't do the Authelia login. Its tailnet IP skips Authelia
+  - domain: frigate.homelab.ary82.dev
+    networks:
+    - 100.101.115.16/32
+    policy: bypass
   - domain: frigate.homelab.ary82.dev
     subject:
     - 'group:admins'
