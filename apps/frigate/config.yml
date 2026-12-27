@@ -36,13 +36,18 @@ objects:
   track:
   - person
   - car
-  - dog
-  - cat
+  - motorcycle
 detect:
   enabled: true
-  width: 704
-  height: 576
   fps: 5
+review:
+  alerts:
+    labels:
+    - person
+  detections:
+    labels:
+    - car
+    - motorcycle
 record:
   enabled: true
   continuous:
