@@ -20,12 +20,18 @@ spec:
   values:
     deployment:
       replicas: 1
-    # Keep the client's real IP (ServiceLB SNATs to the svclb pod otherwise), so Authelia can
-    # match network rules and the access log shows who connected. Only selenebox runs Traefik,
-    # and the wildcard DNS points there, so losing the other nodes' svclb forwarding is fine.
+    # Traefik binds 80/443 on its node directly (hostPort) instead of going through ServiceLB:
+    # ServiceLB's svclb pods masquerade traffic, so Traefik and Authelia only ever see the svclb
+    # pod's IP and can't match network rules.
     service:
       spec:
-        externalTrafficPolicy: Local
+        type: ClusterIP
+    # hostPort can't be held by two pods on one node
+    updateStrategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxUnavailable: 1
+        maxSurge: 0
     env:
     - name: PORKBUN_API_KEY
       valueFrom:
@@ -50,12 +56,14 @@ spec:
       size: 128Mi
     ports:
       web:
+        hostPort: 80
         http:
           redirections:
             entryPoint:
               to: websecure
               scheme: https
       websecure:
+        hostPort: 443
         transport:
           respondingTimeouts:
             readTimeout: 0
