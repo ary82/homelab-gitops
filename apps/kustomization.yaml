@@ -14,3 +14,4 @@ resources:
 - authelia
 - pspcl-watcher
 - frigate
+- bramble
