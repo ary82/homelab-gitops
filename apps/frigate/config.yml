@@ -67,23 +67,24 @@ snapshots:
 go2rtc:
   streams:
     cam1:
-    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.6:554/stream1
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.20.11:554/stream1
     cam1_sub:
-    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.6:554/
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.20.11:554/
     cam2:
-    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.24:554/stream1
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.20.12:554/stream1
     cam2_sub:
-    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.24:554/
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.20.12:554/
     cam3:
-    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.32:554/stream1
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.20.13:554/stream1
     cam3_sub:
-    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.32:554/
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.20.13:554/
     cam4:
-    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.55:554/stream1
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.20.14:554/stream1
     cam4_sub:
-    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.1.55:554/
+    - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@192.168.20.14:554/
 cameras:
   cam1:
+    friendly_name: Front Gate
     ffmpeg:
       inputs:
       - path: rtsp://127.0.0.1:8554/cam1
@@ -99,6 +100,7 @@ cameras:
         Sub Stream: cam1_sub
         Main Stream: cam1
   cam2:
+    friendly_name: Side Gallery
     ffmpeg:
       inputs:
       - path: rtsp://127.0.0.1:8554/cam2
@@ -114,6 +116,7 @@ cameras:
         Sub Stream: cam2_sub
         Main Stream: cam2
   cam3:
+    friendly_name: Front Porch
     ffmpeg:
       inputs:
       - path: rtsp://127.0.0.1:8554/cam3
@@ -129,6 +132,7 @@ cameras:
         Sub Stream: cam3_sub
         Main Stream: cam3
   cam4:
+    friendly_name: Back Yard
     ffmpeg:
       inputs:
       - path: rtsp://127.0.0.1:8554/cam4
