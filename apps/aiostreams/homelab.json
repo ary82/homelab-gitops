@@ -5,11 +5,11 @@
     "description": "Torrentio results, plus streaming service catalogs.",
     "author": "ary",
     "category": "P2P",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "services": ["aiostreams"]
   },
   "config": {
-    "addonName": "NyxCore",
+    "addonName": "Remux",
     "services": [
       { "id": "aiostreams", "enabled": true, "credentials": {} }
     ],
@@ -35,9 +35,20 @@
           "resources": ["catalog"],
           "catalogs": ["nfx", "amp", "atp", "jhs", "zee", "sonyliv", "cru"]
         }
+      },
+      {
+        "type": "opensubtitles",
+        "instanceId": "opensubtitles",
+        "enabled": true,
+        "options": {
+          "name": "OpenSubtitles",
+          "timeout": 15000,
+          "resources": ["subtitles"]
+        }
       }
     ],
     "serviceWrap": { "enabled": true },
+    "seasonEpisodeMatching": { "enabled": true },
     "excludedQualities": ["CAM", "TS", "TC", "SCR"],
     "size": { "global": { "movies": [0, 20000000000], "series": [0, 20000000000] } },
     "formatter": { "id": "torrentio" },
