@@ -26,7 +26,7 @@ spec:
         fsGroup: 1000
       containers:
       - name: remux
-        image: ghcr.io/lostb1t/remux:0.45.0
+        image: ghcr.io/lostb1t/remux:0.45.0@sha256:803eded49bce8b83bddfa0c0bc12c4a49115aad2db251273a4645d85ca3476d9
         env:
         - name: TZ
           value: Asia/Kolkata
