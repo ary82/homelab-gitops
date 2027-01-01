@@ -1,0 +1,136 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: remux
+  namespace: remux
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: remux
+  template:
+    metadata:
+      labels:
+        app: remux
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: nyxcore
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+      containers:
+      - name: remux
+        image: ghcr.io/lostb1t/remux:0.45.0
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        - name: HOME
+          value: /tmp
+        - name: ANALYTICS_ENABLED
+          value: "false"
+        - name: LOG_FILE_ENABLED
+          value: "false"
+        - name: DISABLE_DHT
+          value: "true"
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        ports:
+        - name: http
+          containerPort: 3000
+        startupProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 5
+          failureThreshold: 60
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          timeoutSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            memory: 1536Mi
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: transcodes
+          mountPath: /data/transcode_sessions
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: data
+      - name: transcodes
+        emptyDir: {}
+      - name: tmp
+        emptyDir:
+          sizeLimit: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: remux
+  namespace: remux
+spec:
+  selector:
+    app: remux
+  ports:
+  - port: 3000
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: lan-tailnet
+  namespace: remux
+spec:
+  ipAllowList:
+    sourceRange:
+    - 192.168.1.0/24
+    - 100.64.0.0/10 # tailnet
+    - 10.42.0.0/16 # pods(gatus)
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: remux
+  namespace: remux
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
+    traefik.ingress.kubernetes.io/router.middlewares: remux-lan-tailnet@kubernetescrd
+spec:
+  rules:
+  - host: remux.homelab.ary82.dev
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: remux
+            port:
+              number: 3000
+  tls:
+  - hosts:
+    - remux.homelab.ary82.dev

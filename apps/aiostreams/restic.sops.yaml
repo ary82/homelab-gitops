@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: restic
+  namespace: aiostreams
+type: Opaque
+stringData:
+  RESTIC_REPOSITORY: ENC[AES256_GCM,data:cnsJzb4EgvflFMUmld0hovaI5f/CGVwnFDg9JPjbDJS9SxVNKvv5lHuxhjkFykYSgkUO3rk/T6enBJu8l6mvEQO8AIPGRGClBXOArtv/kmaOCMpRf/HkCUUoxyMfOl9ibJwePLaJ5n19mg1UMoKNQA==,iv:bt+sUYF9v6+D7+rvrEHd2UnCky5IrH0SNOUU2346lIA=,tag:xUI9J6XtemeTNCt9gJZenQ==,type:str]
+  RESTIC_PASSWORD: ENC[AES256_GCM,data:btLoP6Et69Hac0vt95AAmjzlNdxdFSle1ScVJkqJkS8nB96aj8I5yT0Z,iv:2fysn5awdorwslGO7WKckwE7O9VR5ZJmaYZSJbYfrj8=,tag:sc9zt3+6t4WyladJ1fMeYQ==,type:str]
+  HEALTHCHECK_URL: ENC[AES256_GCM,data:0OI3xO8CI1fHHiFAz/nDfkOLBGuKy/RjkEuyM4W5lAcenqhOmytXz97Vf8J3d/R8OlyIG+dV568=,iv:+lGpUjge2wezdP6VJYSkYWZ5z3LF4JkMmuyISVDnomw=,tag:+w20Sm6HXxO5JJt/u9Rqgw==,type:str]
+sops:
+  kms: []
+  gcp_kms: []
+  azure_kv: []
+  hc_vault: []
+  age:
+  - recipient: age1d6xqd347exw9h6c9t40jj65wpygf5lejllkv2ksmlw9z0rq2tcxsp30ykl
+    enc: |
+      -----BEGIN AGE ENCRYPTED FILE-----
+      YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBQTnB1K3g2UitUbzFYZDRG
+      Y3RRUFVGS0RVUFFmUVFncHpJNU45cHVEdFVBCjNOZzlkSlBpeDkzOGQ1TjdoSmJJ
+      WTZmT0tybjlpNTJsclV3Vm9hK1BkK00KLS0tIGpWQlI3MXdyVFlZaGpudys5S1By
+      UUJzM2JmcFdYZDhaSjhoYy8rTUtrWjgKNGYbZI8bpmtTPRoNjymcpUkSaWhpJcpM
+      5FHEenHVCaW85Lt9hhiKsWd+Qxi0KA6R0t089m9Ckt3f4rAw2JOlZA==
+      -----END AGE ENCRYPTED FILE-----
+  lastmodified: "2027-01-01T18:19:22Z"
+  mac: ENC[AES256_GCM,data:VymwLiadtkX2zsWDrwps+7sIWKHDmjWD+b1adkBIXcb8Sidd8RnivvGzcfx0s648EEBUs+K0ya6h4+fldef09LNT2BZo8aNIop+miY/PeXmwhOrlgego73O0EEKiFGXZmCTKubuVVn0/9BGpIJc8kTV1wdYCymT+Qvx3O4Vhn80=,iv:5Bo6ja33kL9e7sAHJeIAjRWnA6Qi/D9OGl4/T3fqrPk=,tag:REMYMSZXgq5cyDdT3+GX0A==,type:str]
+  pgp: []
+  encrypted_regex: ^(data|stringData)$
+  version: 3.9.2

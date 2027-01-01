@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "id": "homelab.remux",
+    "name": "Homelab",
+    "description": "Torrentio results, plus streaming service catalogs.",
+    "author": "ary",
+    "category": "P2P",
+    "version": "1.0.0",
+    "services": ["aiostreams"]
+  },
+  "config": {
+    "addonName": "NyxCore",
+    "services": [
+      { "id": "aiostreams", "enabled": true, "credentials": {} }
+    ],
+    "presets": [
+      {
+        "type": "torrentio",
+        "instanceId": "torrentio",
+        "enabled": true,
+        "options": {
+          "name": "Torrentio",
+          "timeout": 15000,
+          "resources": ["stream"],
+          "useMultipleInstances": false
+        }
+      },
+      {
+        "type": "streaming-catalogs",
+        "instanceId": "streaming-catalogs",
+        "enabled": true,
+        "options": {
+          "name": "Streaming Catalogs",
+          "timeout": 15000,
+          "resources": ["catalog"],
+          "catalogs": ["nfx", "amp", "atp", "jhs", "zee", "sonyliv", "cru"]
+        }
+      }
+    ],
+    "serviceWrap": { "enabled": true },
+    "excludedQualities": ["CAM", "TS", "TC", "SCR"],
+    "size": { "global": { "movies": [0, 20000000000], "series": [0, 20000000000] } },
+    "formatter": { "id": "torrentio" },
+    "sortCriteria": {
+      "global": [
+        { "key": "cached", "direction": "desc" },
+        { "key": "resolution", "direction": "desc" },
+        { "key": "seeders", "direction": "desc" }
+      ]
+    }
+  }
+}

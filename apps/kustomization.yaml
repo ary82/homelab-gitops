@@ -15,3 +15,5 @@ resources:
 - pspcl-watcher
 - frigate
 - bramble
+- aiostreams
+- remux
