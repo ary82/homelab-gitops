@@ -41,6 +41,32 @@
       "automerge": false
     },
     {
+      "description": "Only on Monday 0-8",
+      "matchPackageNames": ["ghcr.io/viren070/aiostreams"],
+      "schedule": ["* 0-8 * * 1"]
+    },
+    {
+      "description": "Remux is pre-1.0; review each bump",
+      "matchPackageNames": ["ghcr.io/lostb1t/remux"],
+      "automerge": false
+    },
+    {
+      "description": "Helper images for jobs",
+      "matchPackageNames": ["docker.io/library/python", "curlimages/curl"],
+      "matchUpdateTypes": ["digest", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Monitoring, patches only",
+      "matchPackageNames": [
+        "ghcr.io/twin/gatus",
+        "docker.io/henrygd/beszel",
+        "docker.io/henrygd/beszel-agent"
+      ],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
       "description": "Flux is upgraded via flux bootstrap, not Renovate",
       "matchFileNames": ["clusters/homelab/flux-system/gotk-components.yaml"],
       "enabled": false

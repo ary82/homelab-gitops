@@ -1,0 +1,136 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aiostreams
+  namespace: aiostreams
+spec:
+  replicas: 1
+  strategy: # SQLite: one writer
+    type: Recreate
+  selector:
+    matchLabels:
+      app: aiostreams
+  template:
+    metadata:
+      labels:
+        app: aiostreams
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: nyxcore
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+      containers:
+      - name: aiostreams
+        image: ghcr.io/viren070/aiostreams:v2.39.5
+        env:
+        - name: BASE_URL
+          value: http://aiostreams.aiostreams.svc.cluster.local:3000
+        - name: TZ
+          value: Asia/Kolkata
+        - name: DISK_CACHE_DIR
+          value: /cache
+        - name: AIOSTREAMS_AUTH_PERMISSIONS
+          value: engine=service
+        - name: TORRENT_ENGINE
+          value: "true"
+        - name: TORRENT_CACHE_SIZE
+          value: "30000000000"
+        - name: TORRENT_MEMORY_LIMIT
+          value: "256000000"
+        - name: TORRENT_UPLOAD_LIMIT
+          value: 250KB
+        - name: TORRENT_SEED_CACHED
+          value: "false"
+        - name: TORRENT_LISTEN_PORT
+          value: "0"
+        - name: COMMUNITY_URL
+          value: ""
+        - name: REMUXDB_ENABLED
+          value: "false"
+        - name: APP_REPORTS
+          value: "off"
+        - name: APP_REPORTS_FORWARD_TO
+          value: ""
+        - name: JELLYFIN_ENABLED
+          value: "false"
+        - name: SHARES_WEBDAV_ENABLED
+          value: "false"
+        - name: TORRENT_QBITTORRENT_API_ENABLED
+          value: "false"
+        - name: USENET_SABNZBD_API_ENABLED
+          value: "false"
+        envFrom:
+        - secretRef:
+            name: aiostreams
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        ports:
+        - name: http
+          containerPort: 3000
+        startupProbe:
+          httpGet:
+            path: /api/v1/health
+            port: http
+          periodSeconds: 5
+          failureThreshold: 60
+        readinessProbe:
+          httpGet:
+            path: /api/v1/health
+            port: http
+          timeoutSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /api/v1/health
+            port: http
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            memory: 1Gi
+        volumeMounts:
+        - name: data
+          mountPath: /app/data
+        - name: templates
+          mountPath: /app/data/templates/homelab.json
+          subPath: homelab.json
+          readOnly: true
+        - name: cache
+          mountPath: /cache
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: data
+      - name: templates
+        configMap:
+          name: aiostreams-templates
+      - name: cache
+        persistentVolumeClaim:
+          claimName: cache
+      - name: tmp
+        emptyDir:
+          sizeLimit: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aiostreams
+  namespace: aiostreams
+spec:
+  selector:
+    app: aiostreams
+  ports:
+  - port: 3000

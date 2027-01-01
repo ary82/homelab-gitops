@@ -144,6 +144,29 @@ data:
       alerts:
       - type: discord
 
+    - name: aiostreams
+      group: apps
+      url: http://aiostreams.aiostreams.svc.cluster.local:3000/api/v1/health
+      interval: 2m
+      client:
+        timeout: 10s
+      conditions:
+      - "[STATUS] == 200"
+      alerts:
+      - type: discord
+
+    - name: remux
+      group: apps
+      url: https://remux.homelab.ary82.dev/health
+      interval: 2m
+      client:
+        timeout: 10s
+      conditions:
+      - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 336h"
+      alerts:
+      - type: discord
+
     - name: rest-server
       group: backup
       url: https://restic.homelab.ary82.dev/healthz

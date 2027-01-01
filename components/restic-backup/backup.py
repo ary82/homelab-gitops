@@ -11,8 +11,10 @@
 Restore: restore the snapshot, put /snapshot/<path>/<db> back at <path>/<db>, and
 copy the other files back as they are.
 
-Env: BACKUP_TAG, BACKUP_PATHS, BACKUP_EXCLUDES, SQLITE_DIRS, HEALTHCHECK_URL,
-RESTIC_REPOSITORY, RESTIC_PASSWORD. The restic binary is at /tools/restic.
+Env: BACKUP_TAG, BACKUP_PATHS, BACKUP_EXCLUDES, SQLITE_DIRS, SQLITE_CHECK, HEALTHCHECK_URL,
+RESTIC_REPOSITORY, RESTIC_PASSWORD. SQLITE_CHECK is integrity_check (default), or quick_check
+to skip comparing indexes with their tables, for an app whose SQLite computes them differently.
+The restic binary is at /tools/restic.
 """
 import os
 import sqlite3
@@ -27,7 +29,11 @@ TAG = os.environ["BACKUP_TAG"]
 PATHS = os.environ["BACKUP_PATHS"].split()
 EXCLUDES = os.environ.get("BACKUP_EXCLUDES", "").split()
 SQLITE_DIRS = os.environ.get("SQLITE_DIRS", "").split() or PATHS
+SQLITE_CHECK = os.environ.get("SQLITE_CHECK", "integrity_check")
 HC = os.environ.get("HEALTHCHECK_URL", "").rstrip("/")
+
+if SQLITE_CHECK not in ("integrity_check", "quick_check"):  # an unknown PRAGMA is silently ignored
+    sys.exit(f"bad SQLITE_CHECK: {SQLITE_CHECK}")
 
 log = []
 
@@ -78,13 +84,13 @@ def snapshot_databases():
             dst = sqlite3.connect(dest)
             try:
                 src.backup(dst)
-                result = dst.execute("PRAGMA integrity_check").fetchone()[0]
+                result = dst.execute(f"PRAGMA {SQLITE_CHECK}").fetchone()[0]
             finally:
                 src.close()
                 dst.close()
             if result != "ok":
-                raise RuntimeError(f"integrity check failed for copy of {path}: {result}")
-            say(f"snapshot {path} ({dest.stat().st_size} bytes, integrity ok)")
+                raise RuntimeError(f"{SQLITE_CHECK} failed for copy of {path}: {result}")
+            say(f"snapshot {path} ({dest.stat().st_size} bytes, {SQLITE_CHECK} ok)")
             dbs.append(path)
     return dbs
 
