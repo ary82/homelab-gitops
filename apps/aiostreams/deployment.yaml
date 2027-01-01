@@ -26,7 +26,7 @@ spec:
         fsGroup: 1000
       containers:
       - name: aiostreams
-        image: ghcr.io/viren070/aiostreams:v2.39.5
+        image: ghcr.io/viren070/aiostreams:v2.39.5@sha256:124958a149298f4d7c4a3072947b782f18e50b74dcb73094d2c8d4d00b8f77cd
         env:
         - name: BASE_URL
           value: http://aiostreams.aiostreams.svc.cluster.local:3000
