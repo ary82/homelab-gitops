@@ -31,7 +31,8 @@ model:
   path: /openvino-model/ssdlite_mobilenet_v2.xml
   labelmap_path: /openvino-model/coco_91cl_bkgr.txt
 ffmpeg:
-  hwaccel_args: preset-vaapi
+  # VAAPI crashes on this iGPU when detect drops frames (intel/media-driver#2033)
+  hwaccel_args: []
 objects:
   track:
   - person
