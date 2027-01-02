@@ -52,6 +52,8 @@ spec:
           value: ""
         - name: REMUXDB_ENABLED
           value: "false"
+        - name: DISABLE_RATE_LIMITS
+          value: "true"
         - name: APP_REPORTS
           value: "off"
         - name: APP_REPORTS_FORWARD_TO
