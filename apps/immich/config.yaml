@@ -9,4 +9,4 @@ data:
   DB_USERNAME: postgres
   DB_DATABASE_NAME: immich
   REDIS_HOSTNAME: immich-valkey
-  IMMICH_MACHINE_LEARNING_URL: http://immich-ml:3003
+  IMMICH_CONFIG_MACHINE_LEARNING_URLS: http://immich-ml:3003
